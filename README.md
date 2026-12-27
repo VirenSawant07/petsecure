@@ -12,7 +12,7 @@ Deep-learning web app that recognises whether a dog is **angry, happy or sad** f
 [![CI](https://github.com/VirenSawant07/petsecure/actions/workflows/ci.yml/badge.svg)](https://github.com/VirenSawant07/petsecure/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.64-red)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.66-red)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 <img src="docs/screenshots/home.jpg" alt="PetSecure home page" width="820">
