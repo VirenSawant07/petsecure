@@ -49,7 +49,7 @@ PetSecure addresses all three.
 
 ## Results
 
-All numbers come from **repeated stratified five-fold cross-validation**: 3 repetitions, 15 test folds per model. Near-duplicate photos are kept in the same fold, and models are never selected on test data.
+All numbers come from **repeated stratified five-fold cross-validation**: 3 repetitions, 15 test folds per model (the from-scratch image CNN baseline had one repetition, 5 folds). Near-duplicate photos are kept in the same fold, and models are never selected on test data.
 
 | | Photo model (EfficientNetB0, frozen) | Sound model (CRNN, corrected input) |
 |---|---|---|
@@ -59,6 +59,7 @@ All numbers come from **repeated stratified five-fold cross-validation**: 3 repe
 | CPU latency (model only, batch 1) | 21 ms | 7 ms |
 
 - **Confidence you can use:** photo predictions marked *High* were correct **91.5 %** of the time, against **55.2 %** for *Low*. Expected calibration error is 0.048.
+- **The sound model's confidence is not reliable yet:** *High* answers were correct **79.2 %** of the time and *Moderate* **82.3 %**, so the tiers do not separate good answers from bad ones. *Low* was 66.8 %, and calibration error is 0.150.
 - **Data:** 3,750 dog photos (1,250 per class) and 113 emotion-labelled vocalizations. We also collected 1,980 more dog recordings, which are not yet emotion-labelled.
 - **Compared models:** 8 architectures (5 image, 3 audio), with 11 variants cross-validated.
 
@@ -69,7 +70,7 @@ All numbers come from **repeated stratified five-fold cross-validation**: 3 repe
   - a model saved as "MobileNet" was actually VGG16.
   
   After the fixes, the same backbones on the same 750 test photos score **80–82 %**.
-- **The audio input was scrambled.** `np.resize` truncated the spectrogram instead of resizing it. The corrected front end (16 kHz, centre 3 s window, exactly 128 frames) gave the CRNN **+8.5 points**.
+- **The audio input was scrambled.** `np.resize` truncated the spectrogram instead of resizing it. The corrected front end (16 kHz, centre 3 s window, exactly 128 frames) gave the CRNN **+8.5 points** (62.9 % to 71.4 %). It did not help every model: the Transformer fell from 72.2 % to 62.6 % and the CNN from 64.0 % to 61.2 %. With only 113 clips, each score varies by about ±8 to 11 points between folds, so these gaps are uncertain. The app uses the CRNN with the corrected input.
 - **The audio labels carry a recording-source bias.** A depth-3 decision tree that sees only each file's sampling rate and duration predicts the label with **86.8 %** accuracy. Audio results are therefore reported as upper bounds.
 
 ## Architecture
@@ -93,7 +94,7 @@ flowchart LR
 
 ## Quick start
 
-**Use it online:** open [petsecure.streamlit.app](https://petsecure.streamlit.app). Nothing to install.
+**Use it online:** open [petsecure.streamlit.app](https://petsecure.streamlit.app). Nothing to install. If it is asleep, click the button to wake it. Streamlit Community Cloud runs it directly from this repository, not from the Docker image.
 
 **Run locally** (Python 3.12):
 ```bash
@@ -106,7 +107,7 @@ streamlit run app.py
 ```
 Then open http://localhost:8501 and try the built-in examples.
 
-**Run with Docker:**
+**Run with Docker** (a separate way to run the same app; CI builds this image and checks that it starts):
 ```bash
 docker build -t petsecure .
 docker run -p 8501:8501 petsecure
@@ -174,7 +175,9 @@ Final-year B.Tech. project, Department of Computer Engineering, JSPM's Rajarshi 
 
 - **Team:** Samarth Gondukupi · Tanmesh Choudhary · Viren Sawant · Pushkar Panzade
 - **Guide:** Dr. Seema V. Kedar · **Co-guide:** Prof. Rutuja Khedkar
-- **Survey paper:** *A Comprehensive Survey of Multimodal Emotion Recognition for Dogs: Vision, Audio, Wearables*. Presented at the 5th World Conference on Information Systems for Business Management (ISBM 2026), Bangkok, September 2026 (publication partner: Springer Nature).
+- **Timeline:** the idea dates from our second year. We built it as a team from January 2026 and published the code here in September 2026, which is why the commit history is short.
+- **Implementation paper:** *Pet Emotion Recognition from Images and Vocalizations: Implementation, Cross-Validation and Deployment* (first author: Viren Sawant). Presented at MCT4SD 2026, Manila; to appear in the proceedings.
+- **Survey paper:** *A Comprehensive Survey of Multimodal Emotion Recognition for Dogs: Vision, Audio, Wearables*. Presented at the 5th World Conference on Information Systems for Business Management (ISBM 2026), Bangkok, September 2026; accepted in Springer LNNS (in press).
 
 ## Credits & licence
 - **Code:** [MIT](LICENSE).
