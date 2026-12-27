@@ -57,6 +57,13 @@ def margin(p: dict) -> float:
     return top - second
 
 
+def load_photo(source) -> Image.Image:
+    """Open a JPG or PNG by its content, not its name, so a renamed file can't reach Pillow's rarer decoders."""
+    image = Image.open(source, formats=("JPEG", "PNG"))
+    image.load()
+    return image
+
+
 def predict_photo(image: Image.Image) -> dict:
     x = np.asarray(image.convert("RGB").resize((224, 224), Image.BILINEAR), dtype="float32")[None]  # model rescales internally
     t0 = time.perf_counter()

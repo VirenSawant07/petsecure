@@ -2,16 +2,15 @@
 from pathlib import Path
 
 import pytest
-from PIL import Image
 
-from inference import load_audio, predict_photo, predict_sound
+from inference import load_audio, load_photo, predict_photo, predict_sound
 
 EX = Path(__file__).resolve().parents[1] / "examples"
 
 
 @pytest.mark.parametrize("file, emotion", [("photo_happy.jpg", "happy"), ("photo_angry.jpg", "angry"), ("photo_sad.jpg", "sad")])
 def test_photo_model(file, emotion):
-    p = predict_photo(Image.open(EX / file))
+    p = predict_photo(load_photo(EX / file))
     assert max(p, key=p.get) == emotion
     assert sum(p.values()) == pytest.approx(1.0, abs=1e-4)
 

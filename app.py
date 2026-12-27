@@ -18,11 +18,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
-from PIL import Image
 
 import ui
-from inference import (PHOTO_CLASSES, SOUND_CLASSES, load_audio, margin, predict_photo, predict_sound,
-                       tier, uncertainty)
+from inference import (PHOTO_CLASSES, SOUND_CLASSES, load_audio, load_photo, margin, predict_photo,
+                       predict_sound, tier, uncertainty)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
@@ -146,7 +145,7 @@ elif page == "visual":
             html(ui.empty("🐶", "No photo yet. Upload one above or pick an example."))
         else:
             try:
-                image = Image.open(source); image.load()
+                image = load_photo(source)
             except Exception:
                 st.error("This file could not be opened as an image. Please try a JPG or PNG photo.")
             else:
